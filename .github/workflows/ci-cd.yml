@@ -36,7 +36,7 @@ jobs:
           docker run -d -p 127.0.0.1:5000:5000 \
             --name test-container my-devops-app:latest
           trap 'docker rm -f test-container' EXIT
-          curl -fsS --retry 10 --retry-connrefused --retry-delay 1 \
+          curl -fsS --retry 10 --retry-all-errors --retry-delay 1 \
             http://127.0.0.1:5000/ -o page.html
           cat page.html
           echo
